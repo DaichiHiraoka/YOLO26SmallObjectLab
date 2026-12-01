@@ -1,0 +1,102 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#F7F6F2}
+section{width:1920px;height:1080px;box-sizing:border-box}
+h1,h2,p{margin:0}
+aside{display:none}
+x-shape{display:block;clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)}
+table.spec{border-collapse:collapse}
+table.spec th,table.spec td{text-align:left;padding:10px 20px;border-bottom:2px solid #DEDBD2}
+table.spec th{color:#4A5566;font-weight:700}
+</style>
+<style>
+:root {
+  --ink: #1C2633;
+  --soft: #4A5566;
+  --paper: #F7F6F2;
+  --panel: #ECEAE3;
+  --track: #DEDBD2;
+  --blue: #2F6FB0;
+  --orange: #C2651A;
+  --gray: #8C97A6;
+}
+body { font-family: 'Noto Sans JP', Arial, sans-serif; color: var(--ink); }
+section { padding: 112px 128px 128px; background: var(--paper); display: flex; flex-direction: column; gap: 32px; }
+.eyebrow { font-size: 26px; font-weight: 700; color: var(--blue); letter-spacing: 1px; }
+.title { font-size: 54px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+.lead { font-size: 30px; line-height: 1.6; color: var(--soft); }
+.note { font-size: 24px; line-height: 1.5; color: var(--soft); }
+
+/* flow on the cover */
+.flow { display: flex; flex-direction: row; align-items: stretch; gap: 0; }
+.step { background: #FFFFFF; border: 2px solid var(--track); border-radius: 16px; padding: 22px 26px; display: flex; flex-direction: column; gap: 8px; width: 330px; box-sizing: border-box; }
+.step-main { border-color: var(--blue); background: #EAF1F9; width: 760px; }
+.step .k { font-size: 24px; font-weight: 700; color: var(--blue); }
+.step .t { font-size: 28px; line-height: 1.45; color: var(--ink); }
+.arrow { width: 72px; display: flex; align-items: center; justify-content: center; }
+.arrow x-shape { width: 44px; height: 24px; background: var(--gray); }
+.hyp { background: #FBEFE4; border-left: 8px solid var(--orange); padding: 18px 28px; }
+.hyp .t { font-size: 28px; line-height: 1.5; color: var(--ink); }
+.spec { font-size: 26px; color: var(--ink); }
+
+/* bar charts */
+.chart { display: flex; flex-direction: column; gap: 22px; }
+.chart-head { display: grid; grid-template-columns: 420px 582px 582px; gap: 40px; }
+.chart-head .h { font-size: 26px; font-weight: 700; color: var(--soft); }
+.chart-row { display: grid; grid-template-columns: 420px 582px 582px; gap: 40px; align-items: center; }
+.rlabel { font-size: 28px; line-height: 1.35; color: var(--ink); }
+.rlabel-main { font-weight: 700; color: var(--blue); }
+.cell { display: flex; flex-direction: row; align-items: center; gap: 16px; }
+.track { width: 366px; height: 56px; background: var(--track); border-radius: 0 6px 6px 0; position: relative; overflow: hidden; }
+.fill { position: absolute; left: 0; top: 0; height: 56px; border-radius: 0 6px 6px 0; }
+.f-blue { background: var(--blue); }
+.f-gray { background: var(--gray); }
+.f-orange { background: var(--orange); }
+.limit { position: absolute; top: 0; width: 4px; height: 56px; background: var(--ink); }
+.val { font-size: 28px; font-weight: 700; color: var(--ink); width: 200px; line-height: 1.3; }
+.verdict { font-size: 24px; font-weight: 400; color: var(--soft); }
+.take { background: var(--ink); padding: 26px 36px; border-radius: 12px; }
+.take .t { font-size: 30px; line-height: 1.5; color: #F7F6F2; }
+
+/* issue slide */
+.split { display: flex; flex-direction: row; gap: 56px; }
+.left { width: 860px; display: flex; flex-direction: column; gap: 18px; }
+.right { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.legend { display: flex; flex-direction: column; gap: 8px; }
+.key { display: flex; flex-direction: row; gap: 10px; align-items: center; }
+.sw { width: 28px; height: 28px; border-radius: 4px; }
+.key .t { font-size: 24px; color: var(--soft); }
+.grp { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: center; }
+.glabel { font-size: 26px; line-height: 1.35; color: var(--ink); }
+.glabel-hot { font-weight: 700; color: var(--orange); }
+.bars { display: flex; flex-direction: column; gap: 6px; }
+.bar2 { display: flex; flex-direction: row; align-items: center; gap: 14px; }
+.track2 { width: 436px; height: 34px; background: var(--track); position: relative; overflow: hidden; }
+.fill2 { position: absolute; left: 0; top: 0; height: 34px; }
+.v2 { font-size: 24px; font-weight: 700; color: var(--ink); width: 90px; }
+.cause { background: #FFFFFF; border: 2px solid var(--track); border-radius: 14px; padding: 22px 28px; display: flex; flex-direction: column; gap: 8px; }
+.cause .k { font-size: 26px; font-weight: 700; color: var(--orange); }
+.cause .t { font-size: 26px; line-height: 1.55; color: var(--ink); }
+.next { background: #EAF1F9; border-left: 8px solid var(--blue); padding: 18px 26px; }
+.next .t { font-size: 26px; line-height: 1.55; color: var(--ink); }
+</style></head><body>
+<section id="cover">
+<p class="eyebrow">卒業研究 進捗報告（12/2）</p>
+<h1 class="title">性能の低い機器で、小さく写る物を見失わずに追う<br>— 見失ったときだけ、その周りを拡大して見直す</h1>
+<div class="flow">
+<div class="step"><p class="k">1. 物体検出</p><p class="t">映像の全体からカップを探す</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="step"><p class="k">見失った？</p><p class="t">見つかっていれば、そのまま追跡を続ける</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="step step-main"><p class="k">2. 見失ったときだけ見直す</p><p class="t">最後にいた場所の周りを切り出し、超解像で4倍に拡大して、もう一度検出する</p></div>
+</div>
+<div class="hyp"><p class="t"><b>仮説の中心「自動拡大モデル」：</b>2で切り出す範囲（カップの周りに足す余白）と倍率を、状況に応じて学習モデルで選ぶと、いつも同じ切り出し方をするより多く見つけられる。</p></div>
+<table class="spec">
+<tr><th style="width:22%">使っているモデル</th><th>内容</th></tr>
+<tr><td>物体検出</td><td>YOLO26（一般の物体で学習済みの公開モデル。小型の n と大型の s）</td></tr>
+<tr><td>超解像</td><td>ESPCN（画像を4倍にきれいに拡大する、軽い学習モデル）</td></tr>
+</table>
+<aside>研究のしくみ：普段は通常の物体検出で追い、見失ったときだけ周りを拡大して見直す。仮説の中心は、拡大のしかたを状況に応じて選ぶ自動拡大モデル。</aside>
+</section>
+</body></html>

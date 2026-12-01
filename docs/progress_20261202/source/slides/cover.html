@@ -1,0 +1,18 @@
+<section id="cover">
+<p class="eyebrow">卒業研究 進捗報告（12/2）</p>
+<h1 class="title">性能の低い機器で、小さく写る物を見失わずに追う<br>— 見失ったときだけ、その周りを拡大して見直す</h1>
+<div class="flow">
+<div class="step"><p class="k">1. 物体検出</p><p class="t">映像の全体からカップを探す</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="step"><p class="k">見失った？</p><p class="t">見つかっていれば、そのまま追跡を続ける</p></div>
+<div class="arrow"><x-shape kind="arrow-right"></x-shape></div>
+<div class="step step-main"><p class="k">2. 見失ったときだけ見直す</p><p class="t">最後にいた場所の周りを切り出し、超解像で4倍に拡大して、もう一度検出する</p></div>
+</div>
+<div class="hyp"><p class="t"><b>仮説の中心「自動拡大モデル」：</b>2で切り出す範囲（カップの周りに足す余白）と倍率を、状況に応じて学習モデルで選ぶと、いつも同じ切り出し方をするより多く見つけられる。</p></div>
+<table class="spec">
+<tr><th style="width:22%">使っているモデル</th><th>内容</th></tr>
+<tr><td>物体検出</td><td>YOLO26（一般の物体で学習済みの公開モデル。小型の n と大型の s）</td></tr>
+<tr><td>超解像</td><td>ESPCN（画像を4倍にきれいに拡大する、軽い学習モデル）</td></tr>
+</table>
+<aside>研究のしくみ：普段は通常の物体検出で追い、見失ったときだけ周りを拡大して見直す。仮説の中心は、拡大のしかたを状況に応じて選ぶ自動拡大モデル。</aside>
+</section>

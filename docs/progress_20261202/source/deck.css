@@ -1,0 +1,69 @@
+:root {
+  --ink: #1C2633;
+  --soft: #4A5566;
+  --paper: #F7F6F2;
+  --panel: #ECEAE3;
+  --track: #DEDBD2;
+  --blue: #2F6FB0;
+  --orange: #C2651A;
+  --gray: #8C97A6;
+}
+body { font-family: 'Noto Sans JP', Arial, sans-serif; color: var(--ink); }
+section { padding: 112px 128px 128px; background: var(--paper); display: flex; flex-direction: column; gap: 32px; }
+.eyebrow { font-size: 26px; font-weight: 700; color: var(--blue); letter-spacing: 1px; }
+.title { font-size: 54px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+.lead { font-size: 30px; line-height: 1.6; color: var(--soft); }
+.note { font-size: 24px; line-height: 1.5; color: var(--soft); }
+
+/* flow on the cover */
+.flow { display: flex; flex-direction: row; align-items: stretch; gap: 0; }
+.step { background: #FFFFFF; border: 2px solid var(--track); border-radius: 16px; padding: 22px 26px; display: flex; flex-direction: column; gap: 8px; width: 330px; box-sizing: border-box; }
+.step-main { border-color: var(--blue); background: #EAF1F9; width: 760px; }
+.step .k { font-size: 24px; font-weight: 700; color: var(--blue); }
+.step .t { font-size: 28px; line-height: 1.45; color: var(--ink); }
+.arrow { width: 72px; display: flex; align-items: center; justify-content: center; }
+.arrow x-shape { width: 44px; height: 24px; background: var(--gray); }
+.hyp { background: #FBEFE4; border-left: 8px solid var(--orange); padding: 18px 28px; }
+.hyp .t { font-size: 28px; line-height: 1.5; color: var(--ink); }
+.spec { font-size: 26px; color: var(--ink); }
+
+/* bar charts */
+.chart { display: flex; flex-direction: column; gap: 22px; }
+.chart-head { display: grid; grid-template-columns: 420px 582px 582px; gap: 40px; }
+.chart-head .h { font-size: 26px; font-weight: 700; color: var(--soft); }
+.chart-row { display: grid; grid-template-columns: 420px 582px 582px; gap: 40px; align-items: center; }
+.rlabel { font-size: 28px; line-height: 1.35; color: var(--ink); }
+.rlabel-main { font-weight: 700; color: var(--blue); }
+.cell { display: flex; flex-direction: row; align-items: center; gap: 16px; }
+.track { width: 366px; height: 56px; background: var(--track); border-radius: 0 6px 6px 0; position: relative; overflow: hidden; }
+.fill { position: absolute; left: 0; top: 0; height: 56px; border-radius: 0 6px 6px 0; }
+.f-blue { background: var(--blue); }
+.f-gray { background: var(--gray); }
+.f-orange { background: var(--orange); }
+.limit { position: absolute; top: 0; width: 4px; height: 56px; background: var(--ink); }
+.val { font-size: 28px; font-weight: 700; color: var(--ink); width: 200px; line-height: 1.3; }
+.verdict { font-size: 24px; font-weight: 400; color: var(--soft); }
+.take { background: var(--ink); padding: 26px 36px; border-radius: 12px; }
+.take .t { font-size: 30px; line-height: 1.5; color: #F7F6F2; }
+
+/* issue slide */
+.split { display: flex; flex-direction: row; gap: 56px; }
+.left { width: 860px; display: flex; flex-direction: column; gap: 18px; }
+.right { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.legend { display: flex; flex-direction: column; gap: 8px; }
+.key { display: flex; flex-direction: row; gap: 10px; align-items: center; }
+.sw { width: 28px; height: 28px; border-radius: 4px; }
+.key .t { font-size: 24px; color: var(--soft); }
+.grp { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: center; }
+.glabel { font-size: 26px; line-height: 1.35; color: var(--ink); }
+.glabel-hot { font-weight: 700; color: var(--orange); }
+.bars { display: flex; flex-direction: column; gap: 6px; }
+.bar2 { display: flex; flex-direction: row; align-items: center; gap: 14px; }
+.track2 { width: 436px; height: 34px; background: var(--track); position: relative; overflow: hidden; }
+.fill2 { position: absolute; left: 0; top: 0; height: 34px; }
+.v2 { font-size: 24px; font-weight: 700; color: var(--ink); width: 90px; }
+.cause { background: #FFFFFF; border: 2px solid var(--track); border-radius: 14px; padding: 22px 28px; display: flex; flex-direction: column; gap: 8px; }
+.cause .k { font-size: 26px; font-weight: 700; color: var(--orange); }
+.cause .t { font-size: 26px; line-height: 1.55; color: var(--ink); }
+.next { background: #EAF1F9; border-left: 8px solid var(--blue); padding: 18px 26px; }
+.next .t { font-size: 26px; line-height: 1.55; color: var(--ink); }

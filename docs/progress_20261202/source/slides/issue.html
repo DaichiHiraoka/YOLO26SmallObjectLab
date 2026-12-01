@@ -1,0 +1,38 @@
+<section id="issue">
+<p class="eyebrow">課題</p>
+<h2 class="title">自動拡大モデルが、いつも同じ切り出し方に勝てていない</h2>
+<div class="split">
+<div class="left">
+<div class="legend">
+<div class="key"><div class="sw" style="background:#2F6FB0"></div><p class="t">いつも同じ切り出し方（余白20%・4倍）</p></div>
+<div class="key"><div class="sw" style="background:#C2651A"></div><p class="t">自動拡大モデル（余白と倍率を選ぶ）</p></div>
+</div>
+<div class="grp"><p class="glabel">カメラ位置1<br>天井照明あり</p><div class="bars">
+<div class="bar2"><div class="track2"><div class="fill2 f-blue" style="width:204px"></div></div><p class="v2">47枚</p></div>
+<div class="bar2"><div class="track2"><div class="fill2 f-orange" style="width:203px"></div></div><p class="v2">46枚</p></div>
+</div></div>
+<div class="grp"><p class="glabel">カメラ位置1<br>天井照明なし</p><div class="bars">
+<div class="bar2"><div class="track2"><div class="fill2 f-blue" style="width:238px"></div></div><p class="v2">55枚</p></div>
+<div class="bar2"><div class="track2"><div class="fill2 f-orange" style="width:240px"></div></div><p class="v2">55枚</p></div>
+</div></div>
+<div class="grp"><p class="glabel">カメラ位置2<br>天井照明あり</p><div class="bars">
+<div class="bar2"><div class="track2"><div class="fill2 f-blue" style="width:219px"></div></div><p class="v2">50枚</p></div>
+<div class="bar2"><div class="track2"><div class="fill2 f-orange" style="width:222px"></div></div><p class="v2">51枚</p></div>
+</div></div>
+<div class="grp"><p class="glabel glabel-hot">カメラ位置2<br>天井照明なし</p><div class="bars">
+<div class="bar2"><div class="track2"><div class="fill2 f-blue" style="width:143px"></div></div><p class="v2">33枚</p></div>
+<div class="bar2"><div class="track2"><div class="fill2 f-orange" style="width:92px"></div></div><p class="v2">21枚</p></div>
+</div></div>
+<p class="note">カップが写っている100枚のうち見つけた枚数。どちらも小型の検出器と同じ超解像を使い、違いは切り出し方の選び方だけ。各映像は、残り3本で学習したモデルで評価。</p>
+</div>
+<div class="right">
+<div class="cause">
+<p class="k">原因</p>
+<p class="t">1. どの余白で切り出せば見つかるかは、映像によって違う。カメラ位置2・天井照明なしの映像では、見失っている間に余白10%が最も見つかり（76枚中24枚）、余白50%が最も見つからない（13枚）。学習に使った残り3本では逆に、余白50%が最も見つかった（86枚中45枚）。</p>
+<p class="t">2. モデルの手がかり（写る大きさ・検出の確からしさ・動く速さ・見失ってからの時間）からは、どの余白が当たるかを予測できていない。そのため、学習した映像で平均的に一番よい余白を、ほぼ毎回選んでいる。明るさを手がかりに足しても改善しなかった。</p>
+</div>
+<div class="next"><p class="t"><b>次：</b>本番撮影で照明を数段階にし、同じ条件で学習用と評価用を別々に撮る。学習に使わない背景（カメラ位置3）でも評価する。</p></div>
+</div>
+</div>
+<aside>4本中3本では、自動拡大モデルといつも同じ切り出し方の差は2枚以内。カメラ位置2・天井照明なしの映像だけで大きく負けた（74枚に対して48枚、26枚差）。内訳は、選んだ余白で見つからなかった22枚と、見つけ直せずに追跡が途切れて拡大を試せなかった14枚、逆にモデルだけが見つけた10枚。モデルはこの映像の76枚すべてで余白50%を選んでいた。</aside>
+</section>

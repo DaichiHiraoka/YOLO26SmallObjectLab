@@ -1,0 +1,25 @@
+<section id="result">
+<p class="eyebrow">結果：GPUのない機器を想定して、CPUだけで比較</p>
+<h2 class="title">持ち時間の中では、見失ったときの見直しで見つかる枚数が増えた</h2>
+<div class="chart">
+<div class="chart-head"><p class="h">方法</p><p class="h">カップが写っている100枚のうち、見つけた枚数</p><p class="h">1枚の処理時間（黒い線＝持ち時間60ms）</p></div>
+<div class="chart-row">
+<p class="rlabel">小型の検出器（YOLO26n）だけ</p>
+<div class="cell"><div class="track"><div class="fill f-gray" style="width:137px"></div></div><p class="val">37枚</p></div>
+<div class="cell"><div class="track"><div class="fill f-gray" style="width:117px"></div><div class="limit" style="left:157px"></div></div><p class="val">45ms<br><span class="verdict">間に合う</span></p></div>
+</div>
+<div class="chart-row">
+<p class="rlabel rlabel-main">小型の検出器＋見失ったときだけ拡大して見直す</p>
+<div class="cell"><div class="track"><div class="fill f-blue" style="width:175px"></div></div><p class="val">48枚</p></div>
+<div class="cell"><div class="track"><div class="fill f-blue" style="width:135px"></div><div class="limit" style="left:157px"></div></div><p class="val">52ms<br><span class="verdict">間に合う</span></p></div>
+</div>
+<div class="chart-row">
+<p class="rlabel">大型の検出器（YOLO26s）だけ</p>
+<div class="cell"><div class="track"><div class="fill f-gray" style="width:215px"></div></div><p class="val">59枚</p></div>
+<div class="cell"><div class="track"><div class="fill f-gray" style="width:301px"></div><div class="limit" style="left:157px"></div></div><p class="val">115ms<br><span class="verdict">間に合わない</span></p></div>
+</div>
+</div>
+<p class="note">CPUのみ（Ryzen 7 7700、4スレッド）で計測。カメラは毎秒約16.6枚なので、1枚に使える時間は約60ms。評価は11/17に撮った4本（カメラ位置2か所 × 天井照明あり・なし）の935枚で、人が確認した正解の枠と半分以上重なれば「見つけた」と数える。</p>
+<div class="take"><p class="t">持ち時間に収まる方法の中では、見失ったときだけ見直すのが最も多く見つけた（37枚 → 48枚、処理時間の増加は7ms）。大型の検出器はもっと見つけるが、GPUがないと約2倍の時間がかかり間に合わない。</p></div>
+<aside>GPU付きのPCでは大型の検出器でも速いので差が見えにくかったが、CPUだけで測ると大型は115msかかり、毎秒16.6枚の映像に追いつけない。持ち時間60msに収まる中では、小型の検出器に「見失ったときだけ拡大して見直す」を足した方法が最も多く見つけた。ここでの見直しは、いつも同じ切り出し方（カップの枠の周りに20%の余白を足し、4倍に拡大）を使っている。</aside>
+</section>
