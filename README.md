@@ -4,7 +4,7 @@
 
 通常の4手順で起動し、PCの結果画面の「記録開始」か、android-camera-streamerアプリの「Start recording」を押すと、推論前の枠なし元映像を保存します。「記録終了」（アプリでは「Stop recording」）までが1つの撮影セッションです。同一映像による通常検出・固定倍率SR・補間拡大・動的ルール・学習済み選択器の比較、正解注釈の確認画面、評価、選択モデルの教師あり学習を追加しました。
 
-使い方と研究上の条件は [研究用ワークフロー](docs/RESEARCH_WORKFLOW.md)、指標の定義は [正解注釈と評価](docs/ANNOTATION.md) にまとめています。現時点では実データによる選択モデルの学習・効果検証は未実施です。
+使い方と研究上の条件は [研究用ワークフロー](docs/RESEARCH_WORKFLOW.md)、指標の定義は [正解注釈と評価](docs/ANNOTATION.md)、本番撮影の手順は [撮影手順書](docs/SHOOTING_PROCEDURE.md)、手法の有効性を開発用の映像で確かめた結果は [有効性の確認](docs/CLAIM_CHECKS_202611.md) にまとめています。現時点では実データによる選択モデルの学習・効果検証は未実施です。
 
 ```powershell
 .\.venv\Scripts\python.exe -m small_object_lab.research --help
